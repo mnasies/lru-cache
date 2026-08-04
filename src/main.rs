@@ -2,6 +2,7 @@ use lru_cache::LRUCache;
 use std::io;
 
 fn main() {
+    println!("Hello World!");
     let mut cache: LRUCache<String, String> = LRUCache::new(100);
     loop {
         let command: i32 = loop {
@@ -55,7 +56,7 @@ fn main() {
                 }
             }
             3 => {
-                for (key, value) in cache.get_all().iter() {
+                for (key, value) in cache.get_all() {
                     println!("{}: {}", key, value);
                 }
             }
@@ -68,5 +69,4 @@ fn main() {
             }
         }
     }
-    println!("Hello, world!");
 }
