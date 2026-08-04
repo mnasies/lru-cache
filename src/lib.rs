@@ -17,13 +17,18 @@ impl<K: std::hash::Hash + Eq + Clone, V> LRUCache<K, V> {
     }
     fn get(&mut self, key: &K) -> Option<&V> {
         let value = self.map.get(&key);
-        self.order.retain(|k| k != key);
-        self.order.push_front(key.clone());
+        match value {
+            Some(_) => {
+                self.order.retain(|k| k != key);
+                self.order.push_front(key.clone());
+            }
+            None => {}
+        }
         value
     }
 
     fn set(&mut self, key: K, value: V) {
-        self.map.insert(key, value);
+        self.map.insert(key.clone(), value);
         if self.order.contains(&key) {
             self.order.retain(|k| k != &key);
         }
