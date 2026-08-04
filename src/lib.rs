@@ -16,10 +16,23 @@ impl<K: std::hash::Hash + Eq + Clone, V> LRUCache<K, V> {
         }
     }
     fn get(&mut self, key: &K) -> Option<&V> {
-        
+        let value = self.map.get(&key);
+        self.order.retain(|k| k != key);
+        self.order.push_front(key.clone());
+        value
     }
 
-    fn set(&mut self, key: K, value: V) {}
+    fn set(&mut self, key: K, value: V) {
+        self.map.insert(key, value);
+        if self.order.contains(&key) {
+            self.order.retain(|k| k != &key);
+        }
+        self.order.push_front(key.clone());
+        if self.order.len() == self.capacity + 1 {
+            self.map.remove(&self.order[self.order.len() - 1]);
+            self.order.pop_back();
+        }
+    }
 }
 
 fn main() {}
