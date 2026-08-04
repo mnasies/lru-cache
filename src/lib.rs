@@ -1,21 +1,21 @@
 use std::collections::HashMap;
 use std::collections::VecDeque;
 
-struct LRUCache<K, V> {
+pub struct LRUCache<K, V> {
     map: HashMap<K, V>,
     order: VecDeque<K>,
     capacity: usize,
 }
 
 impl<K: std::hash::Hash + Eq + Clone, V> LRUCache<K, V> {
-    fn new(capacity: usize) -> Self {
+    pub fn new(capacity: usize) -> Self {
         LRUCache {
             map: HashMap::new(),
             order: VecDeque::new(),
             capacity,
         }
     }
-    fn get(&mut self, key: &K) -> Option<&V> {
+    pub fn get(&mut self, key: &K) -> Option<&V> {
         let value = self.map.get(&key);
         match value {
             Some(_) => {
@@ -24,10 +24,10 @@ impl<K: std::hash::Hash + Eq + Clone, V> LRUCache<K, V> {
             }
             None => {}
         }
-        value
+        self.map.get(&key)
     }
 
-    fn set(&mut self, key: K, value: V) {
+    pub fn set(&mut self, key: K, value: V) {
         self.map.insert(key.clone(), value);
         if self.order.contains(&key) {
             self.order.retain(|k| k != &key);
@@ -39,5 +39,3 @@ impl<K: std::hash::Hash + Eq + Clone, V> LRUCache<K, V> {
         }
     }
 }
-
-fn main() {}
