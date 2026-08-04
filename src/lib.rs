@@ -38,4 +38,11 @@ impl<K: std::hash::Hash + Eq + Clone, V> LRUCache<K, V> {
             self.order.pop_back();
         }
     }
+
+    pub fn get_all(&self) -> Vec<(&K, &V)> {
+        self.order
+            .iter()
+            .map(|k| (k, self.map.get(k).unwrap()))
+            .collect()
+    }
 }
